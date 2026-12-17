@@ -158,10 +158,11 @@ def main():
             g.write(solve_batch(f.read()))
         return
     for fn in os.listdir(in_dir):
-        with open(in_dir + "/" + fn, "rb") as f:
-            raw = f.read()
-        with open(out_dir + "/" + fn[:-3] + ".out", "wb") as f:
-            f.write(solve_batch(raw))
+        if fn.endswith(".in"):
+            with open(in_dir + "/" + fn, "rb") as f:
+                raw = f.read()
+            with open(out_dir + "/" + fn[:-3] + ".out", "wb") as f:
+                f.write(solve_batch(raw))
 
 
 if __name__ == "__main__":
