@@ -4,6 +4,7 @@ import os
 
 W = 64  # lanes per round
 K = 3  # sweeps per round
+BITS = b"\1\2\4\10\20\40\100\200"  # candidate bit of each number 1 to 8
 
 
 def num(b):
@@ -41,7 +42,7 @@ def solve_batch(raw):
         k = int(raw[p + 2:e])
         p = e + 2 * n * n
         full = bytes([2 ** n - 1])
-        g = raw[e:p:2].translate(bytes.maketrans(b"012345678", full + b"\1\2\4\10\20\40\100\200"))
+        g = raw[e:p:2].translate(bytes.maketrans(b"012345678", full + BITS))
         if n < 8:
             g = b"".join([g[r:r + n].ljust(8, b"\0") for r in range(0, n * n, n)])
         todo.append(g.ljust(64, b"\0"))
@@ -144,7 +145,7 @@ def solve_batch(raw):
             j = e
         todo = [x for x in rest if x[0] not in done]
     X = b"".join([done[i] for i in sorted(done)])
-    X = X.translate(bytes.maketrans(b"\1\2\4\10\20\40\100\200", b"12345678"), b"\0")
+    X = X.translate(bytes.maketrans(BITS, b"12345678"), b"\0")
     out = bytearray(b" " * 2 * len(X))
     out[::2] = X
     return out
@@ -158,7 +159,7 @@ def main():
             g.write(solve_batch(f.read()))
         return
     for fn in os.listdir(in_dir):
-        if fn.endswith(".in"):
+        if fn[-3:] == ".in":
             with open(in_dir + "/" + fn, "rb") as f:
                 raw = f.read()
             with open(out_dir + "/" + fn[:-3] + ".out", "wb") as f:
