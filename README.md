@@ -9,8 +9,8 @@ A Futoshiki batch solver in one Python 3.13 file, standard library only, built t
 ## How it works
 
 - **All puzzles at once.** Each open puzzle is a 512-bit lane of one big integer: 64 cells, one byte of candidate bits per cell. Every bitwise operation advances the whole batch.
-- **Propagation.** Each sweep applies hidden singles, naked singles and the inequality bounds to every lane.
-- **Search.** After three sweeps, dead and solved lanes are dropped. A lane that has stopped changing branches on its cell with the fewest candidates, with cells in more inequalities preferred on near ties, and each branch becomes a new lane.
+- **Propagation.** Each sweep applies naked singles and hidden singles to every lane, and every other sweep also applies the inequality bounds.
+- **Search.** After four sweeps, dead and solved lanes are dropped. A lane that has stopped changing branches on a cell with few candidates, many open cells in its row and column, and many inequalities with open cells. Each branch becomes a new lane.
 - **Deterministic.** No randomness and no clock: the same input always writes the same bytes.
 
 ## Run
